@@ -336,13 +336,16 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 /* Невысокий экран: кадр сдвигается ниже по снимку (--anchor), логотип
    опускается следом, а выноски остаются на своих местах фотографии —
    в рамке они за счёт этого сами оказываются ниже. */
+/* Полоса между шапкой и головой мастера тут узкая, а знак в неё должен
+   встать с воздухом с обеих сторон. Поэтому логотип ограничен по высоте
+   долей экрана: чем ниже экран, тем он мельче. */
 @media (max-height:760px){
   .hero__stage{--anchor:26%}
-  .hero__stage>img.hero__logo{top:6.2%}
+  .hero__stage>img.hero__logo{top:8.5%; height:11.5svh; width:auto}
 }
 @media (max-height:640px){
-  .hero__stage{--anchor:40%}
-  .hero__stage>img.hero__logo{top:12.1%}
+  .hero__stage{--anchor:30%}
+  .hero__stage>img.hero__logo{top:11%; height:10svh; width:auto}
   /* места под нижние выноски здесь меньше всего — им нужен запас над плашкой */
   .pin:nth-child(4){--y:50%}
   .pin:nth-child(5){--y:51%}
