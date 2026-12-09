@@ -276,7 +276,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 /* Логотип впечатан в верх снимка: проценты считаются от сцены, то есть
    от самой фотографии — над головой мастера он остаётся на любой ширине. */
 .hero__stage>img.hero__logo{
-  position:absolute; z-index:3; left:50%; top:4.2%; translate:-50% 0;
+  position:absolute; z-index:3; left:50%; top:2.8%; translate:-50% 0;
   width:53%; max-width:300px; height:auto;
   /* Знак тонкий: тяжёлая тень его замыливает, нужна лёгкая подложка */
   filter:drop-shadow(0 1px 12px rgba(0,0,0,.38));
@@ -338,11 +338,11 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
    в рамке они за счёт этого сами оказываются ниже. */
 @media (max-height:760px){
   .hero__stage{--anchor:26%}
-  .hero__stage>img.hero__logo{top:7.6%}
+  .hero__stage>img.hero__logo{top:6.2%}
 }
 @media (max-height:640px){
   .hero__stage{--anchor:40%}
-  .hero__stage>img.hero__logo{top:13.5%}
+  .hero__stage>img.hero__logo{top:12.1%}
   /* места под нижние выноски здесь меньше всего — им нужен запас над плашкой */
   .pin:nth-child(4){--y:50%}
   .pin:nth-child(5){--y:51%}
