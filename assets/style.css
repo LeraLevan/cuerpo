@@ -14,20 +14,22 @@
   --line:      rgba(36,31,25,.13);
   --line-2:    rgba(36,31,25,.07);
 
-  --green:     #5F7A50;   /* фирменный зелёный Cuerpo */
-  --green-d:   #283321;   /* тёмно-зелёный из палитры «ЧАШИ» */
-  --green-l:   #93A984;
-  --green-bg:  #E4EFE9;
+  --green:     #56582E;   /* оливковый нового знака — фирменный */
+  --green-d:   #33331B;   /* глубокий оливковый, тёмные секции */
+  --green-l:   #9A9A6E;
+  --green-bg:  #ECEADB;
 
-  --mint:      #8FBFAC;   /* мятный — цвет логотипа с макета */
-  --mint-d:    #5E8C79;   /* мятный притемнённый, для текста */
+  /* Мятного больше нет: он был цветом старого логотипа. Единственный
+     цветной акцент теперь — тёплая латунь, она же держит «дорого». */
+  --brass:     #A6823F;
+  --brass-d:   #7A6134;   /* для мелкого текста на молочном, контраст 5,4:1 */
   --sand:      #D3B99A;   /* беж */
   --cocoa:     #43301F;   /* коричневый фон первого экрана */
   --cocoa-2:   #332417;
   --cream:     #F5EEE1;
 
   --gold:      #A98A55;   /* звёзды рейтинга */
-  --dark:      #283321;   /* тёмные секции */
+  --dark:      #33331B;   /* тёмные секции */
 
   --shadow-s:  0 2px 10px rgba(36,31,25,.05);
   --shadow-m:  0 10px 34px rgba(36,31,25,.09);
@@ -79,7 +81,7 @@ h1,h2,h3,h4{font-family:var(--ff-display); font-weight:400; line-height:1.12; ma
 
 .eyebrow{
   font-family:var(--ff-text); font-size:10.5px; font-weight:500;
-  letter-spacing:.24em; text-transform:uppercase; color:var(--mint-d);
+  letter-spacing:.24em; text-transform:uppercase; color:var(--brass-d);
   display:flex; align-items:center; gap:12px; margin:0 0 14px;
 }
 .eyebrow::before{content:''; width:24px; height:1px; background:currentColor; opacity:.55; flex:none}
@@ -108,8 +110,8 @@ h1,h2,h3,h4{font-family:var(--ff-display); font-weight:400; line-height:1.12; ma
   transition:.35s cubic-bezier(.2,.7,.3,1); text-align:center; position:relative; overflow:hidden;
   border:1px solid transparent; white-space:nowrap;
 }
-.btn--primary{background:var(--green); color:#fff; box-shadow:0 8px 24px rgba(95,122,80,.28)}
-.btn--primary:hover{background:var(--green-d); transform:translateY(-2px); box-shadow:0 14px 34px rgba(95,122,80,.34)}
+.btn--primary{background:var(--green); color:#fff; box-shadow:0 8px 24px rgba(86,88,46,.26)}
+.btn--primary:hover{background:var(--green-d); transform:translateY(-2px); box-shadow:0 14px 34px rgba(86,88,46,.32)}
 .btn--ghost{border-color:var(--line); color:var(--ink)}
 .btn--ghost:hover{border-color:var(--green); color:var(--green); background:rgba(95,122,80,.05)}
 .btn--light{background:#fff; color:var(--ink)}
@@ -123,7 +125,7 @@ h1,h2,h3,h4{font-family:var(--ff-display); font-weight:400; line-height:1.12; ma
    :active палец нажимает — и визуально ничего не происходит. Короткое
    «вдавливание» читается как отзывчивость интерфейса. */
 .btn:not(:disabled):active{transform:translateY(1px) scale(.985); transition-duration:.08s}
-.btn--primary:not(:disabled):active{box-shadow:0 5px 16px rgba(95,122,80,.26)}
+.btn--primary:not(:disabled):active{box-shadow:0 5px 16px rgba(86,88,46,.24)}
 .header__cta:active{transform:translateY(1px) scale(.985); transition-duration:.08s}
 .hero__look:active{transform:scale(.99); transition-duration:.08s}
 .svc:active{transform:scale(.995); transition-duration:.08s}
@@ -173,10 +175,10 @@ h1,h2,h3,h4{font-family:var(--ff-display); font-weight:400; line-height:1.12; ma
 .header__side{display:flex; align-items:center; gap:10px}
 .header__cta{
   display:inline-flex; align-items:center; padding:11px 22px; border-radius:999px;
-  background:var(--mint); color:#20301F; font-size:11px; letter-spacing:.14em;
+  background:var(--cream); color:var(--green-d); font-size:11px; letter-spacing:.14em;
   text-transform:uppercase; font-weight:500; transition:background .25s, transform .25s; white-space:nowrap;
 }
-.header__cta:hover{background:#A2CDBC; transform:translateY(-1px)}
+.header__cta:hover{background:#fff; transform:translateY(-1px)}
 /* На мобильном, пока внизу виден плавающий бар записи, кнопка в шапке прячется —
    без этого на экране одновременно две одинаковые по смыслу кнопки «Записаться». */
 @media (max-width:999px){ body.cta-in-mbar .header__cta{display:none} }
@@ -191,10 +193,11 @@ body.menu-open .burger span::before{top:0; transform:rotate(45deg)}
 body.menu-open .burger span::after{top:0; transform:rotate(-45deg)}
 
 /* Логотип-надпись — используется в подвале */
-.logo{display:flex; align-items:center; gap:11px; flex:none}
-.logo__text{display:flex; flex-direction:column; line-height:1}
-.logo__name{font-family:var(--ff-display); font-style:italic; font-size:27px; letter-spacing:.01em}
-.logo__sub{font-size:8.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3); margin-top:3px}
+/* Логотип в подвале — та же надпись, что на первом экране, картинкой:
+   у знака своё начертание, шрифтом его не набрать. */
+.logo{display:flex; flex-direction:column; align-items:flex-start; gap:7px; flex:none}
+.logo__mark{display:block; width:148px; height:auto}
+.logo__sub{font-size:8.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3)}
 
 .mobile-menu{
   position:fixed; inset:0; z-index:99; background:var(--bg);
@@ -273,9 +276,10 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 /* Логотип впечатан в верх снимка: проценты считаются от сцены, то есть
    от самой фотографии — над головой мастера он остаётся на любой ширине. */
 .hero__stage>img.hero__logo{
-  position:absolute; z-index:3; left:50%; top:5%; translate:-50% 0;
-  width:55%; max-width:300px; height:auto;
-  filter:drop-shadow(0 2px 14px rgba(0,0,0,.45));
+  position:absolute; z-index:3; left:50%; top:4.2%; translate:-50% 0;
+  width:53%; max-width:300px; height:auto;
+  /* Знак тонкий: тяжёлая тень его замыливает, нужна лёгкая подложка */
+  filter:drop-shadow(0 1px 12px rgba(0,0,0,.38));
   animation:logoIn 1.5s cubic-bezier(.2,.7,.3,1) .25s both;
 }
 @keyframes logoIn{from{opacity:0; transform:translateY(-14px)} to{opacity:1; transform:none}}
@@ -287,8 +291,8 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
   display:flex; flex-direction:column; align-items:center; width:max-content;
 }
 .pin__mark{display:block; width:clamp(24px, 7cqw, 38px); height:auto; overflow:visible;
-  filter:drop-shadow(0 0 4px rgba(255,238,214,.42))}
-.pin__mark circle,.pin__mark line{stroke:#FBF6EC; fill:none; stroke-width:1.2; vector-effect:non-scaling-stroke}
+  filter:drop-shadow(0 0 3px rgba(255,238,214,.24))}
+.pin__mark circle,.pin__mark line{stroke:#F6F1E6; fill:none; stroke-width:1; vector-effect:non-scaling-stroke}
 .pin__mark .dot{fill:#FBF6EC; stroke:none}
 
 /* обвод круга, рост линии, проявление точки */
@@ -334,11 +338,11 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
    в рамке они за счёт этого сами оказываются ниже. */
 @media (max-height:760px){
   .hero__stage{--anchor:26%}
-  .hero__stage>img.hero__logo{top:9%}
+  .hero__stage>img.hero__logo{top:7.6%}
 }
 @media (max-height:640px){
   .hero__stage{--anchor:40%}
-  .hero__stage>img.hero__logo{top:15%}
+  .hero__stage>img.hero__logo{top:13.5%}
   /* места под нижние выноски здесь меньше всего — им нужен запас над плашкой */
   .pin:nth-child(4){--y:50%}
   .pin:nth-child(5){--y:51%}
@@ -434,23 +438,23 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 .why__head{text-align:center; max-width:34ch; margin:0 auto clamp(26px, 5vw, 42px)}
 .why__eyebrow{
   display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 14px;
-  font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--mint-d);
+  font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--brass-d);
 }
 .why__eyebrow i{display:block; width:22px; height:1px; background:currentColor; opacity:.55}
 .why__title{margin:0; font-family:var(--ff-display); font-weight:400; line-height:1.14; color:var(--green-d); font-size:clamp(27px, 7vw, 42px)}
-.why__title em{font-style:italic; color:var(--mint-d)}
+.why__title em{font-style:italic; color:var(--brass-d)}
 
 .why__grid{display:grid; gap:12px}
 .card{
   position:relative; background:var(--bg-3); border:1px solid var(--line); border-radius:18px;
   padding:24px 22px; overflow:hidden; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
-.card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--mint); transform:scaleY(0); transform-origin:top; transition:transform .4s ease}
+.card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--brass); transform:scaleY(0); transform-origin:top; transition:transform .4s ease}
 .card:hover{transform:translateY(-4px); box-shadow:0 16px 40px rgba(40,51,33,.10); border-color:transparent}
 .card:hover::before{transform:scaleY(1)}
 .card__ic{width:46px; height:46px; border-radius:50%; background:var(--green-bg); display:grid; place-items:center; margin-bottom:15px; transition:background .3s ease}
 .card__ic svg{width:22px; height:22px; fill:none; stroke:var(--green-d); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; transition:stroke .3s ease}
-.card:hover .card__ic{background:var(--mint)}
+.card:hover .card__ic{background:var(--brass)}
 .card b{display:block; font-family:var(--ff-display); font-weight:500; font-size:22px; line-height:1.2; color:var(--green-d); margin-bottom:8px}
 .card p{margin:0; font-size:14px; line-height:1.52; color:var(--ink-2)}
 @media (min-width:660px){ .why__grid{grid-template-columns:1fr 1fr; gap:14px} }
@@ -467,7 +471,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
   font-family:var(--ff-display); font-style:italic; font-size:clamp(18px,2.2vw,23px);
   line-height:1.45; color:var(--green-d); position:relative;
 }
-.about__quote::before{content:'“'; position:absolute; top:-6px; left:14px; font-size:64px; color:var(--mint); opacity:.55; font-family:var(--ff-display)}
+.about__quote::before{content:'“'; position:absolute; top:-6px; left:14px; font-size:64px; color:var(--brass); opacity:.55; font-family:var(--ff-display)}
 .about__side{display:flex; flex-direction:column; gap:18px}
 .about__side .btn{width:100%}
 @media (min-width:940px){ .about__grid{grid-template-columns:1.4fr .75fr} }
@@ -910,7 +914,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
   border:1px solid var(--line-2); border-radius:var(--r-m); box-shadow:var(--shadow-s);
   transition:.35s cubic-bezier(.2,.7,.3,1);
 }
-.card-s:hover{border-color:var(--mint); box-shadow:var(--shadow-m); transform:translateY(-3px)}
+.card-s:hover{border-color:var(--brass); box-shadow:var(--shadow-m); transform:translateY(-3px)}
 .card-s__open{display:flex; flex-direction:column; flex:1; width:100%; text-align:left}
 .card-s__pic{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--bg-2); flex:none}
 .card-s__pic img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.3,1)}
@@ -957,7 +961,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 .svc-full__inc li{position:relative; padding-left:20px; font-size:13.8px; line-height:1.55; color:var(--ink-2)}
 .svc-full__inc li::before{
   content:''; position:absolute; left:2px; top:8px; width:6px; height:6px;
-  border-radius:50%; background:var(--mint);
+  border-radius:50%; background:var(--brass);
 }
 .svc-full__eff{list-style:none; display:grid; gap:12px; margin:0; padding:0}
 .svc-full__eff li{display:flex; align-items:center; gap:12px; font-size:13.8px; line-height:1.45}
@@ -979,7 +983,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 .pick h3{color:#fff; font-size:clamp(23px,3.2vw,34px); margin-bottom:10px; position:relative}
 .pick p{margin:0; font-size:14.2px; color:rgba(255,255,255,.82); line-height:1.55; max-width:46ch; position:relative}
 .pick__tel{display:inline-flex; align-items:center; gap:10px; margin-top:16px; font-family:var(--ff-display); font-size:clamp(22px,2.8vw,30px); color:#fff; transition:.3s; position:relative}
-.pick__tel:hover{color:var(--mint)}
+.pick__tel:hover{color:var(--brass)}
 .pick__tel svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.4}
 .pick__f{position:relative; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:var(--r-m); padding:20px; display:grid; gap:10px; align-content:start}
 /* Селекторы удвоены: правило .pick p выше задаёт свой кегль и цвет всем
@@ -1052,7 +1056,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 /* Карточка основателя — тёмно-зелёная, выделяется в начале ленты */
 .master--founder{background:var(--green-d); border-color:transparent; color:#EDE7DC}
 .master--founder .master__name{color:#F4EFE5}
-.master--founder .master__role{color:var(--mint)}
+.master--founder .master__role{color:var(--brass)}
 .master--founder .master__desc{color:#C3BCAD}
 .master--founder .master__ph{box-shadow:0 8px 24px rgba(0,0,0,.28), 0 0 0 1px rgba(211,185,154,.4)}
 .master__note{
@@ -1273,7 +1277,7 @@ body.menu-open .mobile-menu{transform:none; opacity:1; visibility:visible}
 
 .atm__foot{display:flex; align-items:center; gap:16px; margin-top:14px}
 /* Подсказка: стрелка мягко уходит вправо, рядом — что с лентой можно делать */
-.atm__hint{display:flex; align-items:flex-start; gap:10px; margin:0; color:var(--mint-d)}
+.atm__hint{display:flex; align-items:flex-start; gap:10px; margin:0; color:var(--brass-d)}
 .atm__hint svg{flex:none; width:30px; height:10px; margin-top:5px; stroke:currentColor; fill:none; stroke-width:1.3; animation:nudge 2s ease-in-out infinite}
 .atm__hint span{font-size:11.5px; letter-spacing:.05em; line-height:1.4; color:var(--ink-3)}
 @media (min-width:760px){ .atm__hint span{font-size:12.5px} }
@@ -1611,7 +1615,7 @@ body.menu-open .sbar, body.is-locked .sbar{opacity:0; visibility:hidden}
 }
 .ctip.is-in{transform:none}
 .ctip p{margin:0; min-width:0}
-.ctip a{color:var(--mint); text-decoration:underline; text-underline-offset:3px}
+.ctip a{color:var(--brass); text-decoration:underline; text-underline-offset:3px}
 .ctip button{
   flex:0 0 auto; padding:8px 18px; border-radius:999px;
   background:var(--cream); color:var(--ink);

@@ -22,12 +22,14 @@ IMGDIR = os.path.join(ROOT, 'assets', 'img')
 ASSETS = os.path.join(ROOT, 'assets')
 
 W, H = 1200, 630
-SRC = 'int-lounge-green.jpg'      # зона отдыха: тёплый свет и зелёная стена
-LOGO = 'logo-light.png'
+SRC = 'int-lounge-green.webp'      # зона отдыха: тёплый свет и зелёная стена
+LOGO = 'logo-cuerpo-light.webp'   # новый знак: монограмма, CUERPO и подпись
+MARK = 'logo-cuerpo-mark.webp'    # одна монограмма — для иконок
 OUT = 'og-cover.jpg'
 
-BROWN = (67, 48, 31)              # --brown, фон иконки
-MINT = (143, 191, 172)            # --mint, буква и акценты
+BROWN = (67, 48, 31)              # --cocoa
+OLIVE = (72, 71, 36)              # фон нового логотипа, он же фон иконки
+BRASS = (166, 130, 63)            # --brass, акцентная черта
 # Jost с сайта в системе нет; Avenir Next — ближайшая по духу гротеска
 # с полноценной кириллицей (в Futura её нет, буквы выпадают в квадраты).
 FONT = '/System/Library/Fonts/Avenir Next.ttc'
@@ -58,14 +60,14 @@ def build_og():
 
     # Логотип: в нём уже набраны и «Cuerpo», и «мастерская по телу»
     logo = Image.open(os.path.join(IMGDIR, LOGO)).convert('RGBA')
-    lw = 620
+    lw = 430                      # новый знак выше прежнего, ширину уменьшаем
     logo = logo.resize((lw, int(round(logo.height * lw / float(logo.width)))), Image.LANCZOS)
     lx, ly = (W - lw) // 2, 168
     bg.paste(logo, (lx, ly), logo)
 
     d = ImageDraw.Draw(bg)
     y = ly + logo.height + 46
-    d.line([(W // 2 - 46, y), (W // 2 + 46, y)], fill=MINT, width=2)
+    d.line([(W // 2 - 46, y), (W // 2 + 46, y)], fill=BRASS, width=2)
 
     try:
         f = ImageFont.truetype(FONT, 30)
@@ -80,33 +82,34 @@ def build_og():
     print('  assets/img/%-24s %d×%d, %.0f КБ' % (OUT, W, H, os.path.getsize(path) / 1024.0))
 
 
-FAVICON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <rect width="100" height="100" rx="22" fill="#43301F"/>
-  <text x="50" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
-        font-size="64" font-style="italic" fill="#8FBFAC">C</text>
-</svg>
-'''
-
-
 def icon(size):
-    """Растровая иконка: коричневый скруглённый квадрат и мятная «C»."""
+    """Оливковый скруглённый квадрат и белая монограмма из логотипа."""
     k = 4                                   # рисуем крупнее и уменьшаем — края мягче
     s = size * k
     im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * 0.22), fill=BROWN + (255,))
-    try:
-        f = ImageFont.truetype(FONT_C, int(s * 0.64))
-    except Exception:
-        f = ImageFont.load_default()
-    box = d.textbbox((0, 0), 'C', font=f)
-    d.text(((s - (box[2] - box[0])) / 2 - box[0], (s - (box[3] - box[1])) / 2 - box[1]),
-           'C', font=f, fill=MINT + (255,))
+    d.rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * 0.22), fill=OLIVE + (255,))
+    mark = Image.open(os.path.join(IMGDIR, MARK)).convert('RGBA')
+    mw = int(s * 0.56)
+    mark = mark.resize((mw, int(round(mark.height * mw / float(mark.width)))), Image.LANCZOS)
+    im.paste(mark, ((s - mark.width) // 2, (s - mark.height) // 2), mark)
     return im.resize((size, size), Image.LANCZOS)
 
 
+def favicon_svg():
+    """Знак пришёл от дизайнера картинкой, вектора нет — поэтому в svg
+    кладём ту же растровую иконку. Появятся контуры — заменить здесь."""
+    import base64, io as _io
+    buf = _io.BytesIO()
+    icon(256).save(buf, 'PNG', optimize=True)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" '
+            'width="256" height="256">\n  <image href="data:image/png;base64,%s" '
+            'width="256" height="256"/>\n</svg>\n'
+            % base64.b64encode(buf.getvalue()).decode())
+
+
 def build_icons():
-    io.open(os.path.join(ASSETS, 'favicon.svg'), 'w', encoding='utf-8').write(FAVICON_SVG)
+    io.open(os.path.join(ASSETS, 'favicon.svg'), 'w', encoding='utf-8').write(favicon_svg())
     print('  assets/favicon.svg')
 
     icon(32).save(os.path.join(ASSETS, 'favicon-32.png'), 'PNG', optimize=True)
@@ -114,7 +117,7 @@ def build_icons():
 
     # Ярлык на домашнем экране iOS обрезает прозрачность до квадрата — кладём
     # иконку на сплошной фон, иначе углы становятся чёрными.
-    apple = Image.new('RGB', (180, 180), BROWN)
+    apple = Image.new('RGB', (180, 180), OLIVE)
     ic = icon(180)
     apple.paste(ic, (0, 0), ic)
     apple.save(os.path.join(ASSETS, 'apple-touch-icon.png'), 'PNG', optimize=True)

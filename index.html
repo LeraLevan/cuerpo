@@ -67,7 +67,7 @@ if (window.CUERPO_METRIKA){
 }
 </script>
 
-<link rel="stylesheet" href="assets/style.css?v=149b872c">
+<link rel="stylesheet" href="assets/style.css?v=34052d3f">
 </head>
 <body>
 
@@ -135,8 +135,11 @@ if (window.CUERPO_METRIKA){
     <img id="heroImg" src="assets/img/hero.webp" width="852" height="1671" fetchpriority="high"
          alt="Мастер делает массаж спины в салоне Cuerpo в Тольятти — тело без боли и зажимов, глубокое расслабление, сброс напряжения и стресса, восстановление жизненной батарейки, коррекция фигуры">
 
-    <img class="hero__logo" src="assets/img/logo-light.webp" width="448" height="176"
-         alt="Cuerpo — мастерская по телу">
+    <!-- Для первого экрана — компактная сборка логотипа: подпись подтянута
+         к слову, слово к знаку. Блок ниже, поэтому не садится на голову
+         мастера. Полная версия (logo-cuerpo-light.webp) осталась для превью. -->
+    <img class="hero__logo" src="assets/img/logo-cuerpo-hero.webp" width="1400" height="775"
+         alt="Cuerpo — станем скульпторами вашего тела">
 
     <!-- Выноски рисуются кодом. Координаты каждой точки заданы в стилях
          (см. «положение выносок»): проценты считаются от самой фотографии,
@@ -160,7 +163,7 @@ if (window.CUERPO_METRIKA){
         <span class="hero__look__row"><span>Смотреть услуги</span>
           <svg width="15" height="9" viewBox="0 0 15 9" fill="none" aria-hidden="true"><path d="M0 4.5h13M9.5 1L13 4.5 9.5 8" stroke="currentColor" stroke-width="1.6"/></svg>
         </span>
-        <span class="hero__price">Массаж от 1 200 ₽ · сеанс от 30 минут до 3 часов</span>
+        <span class="hero__price">Массаж от 1 400 ₽ · сеанс от 30 минут до 3 часов</span>
       </a>
     </div>
   </div>
@@ -212,7 +215,7 @@ if (window.CUERPO_METRIKA){
         <span class="cat__body">
           <span class="cat__ttl">Авторский<br>массаж</span>
           <span class="cat__sub">авторский · классический · спортивный · испанский</span>
-          <span class="cat__meta">6 услуг · от 1 200 ₽</span>
+          <span class="cat__meta">6 услуг · от 1 400 ₽</span>
         </span>
       </a>
       <a class="cat" href="uslugi/massazh-lica/index.html">
@@ -292,7 +295,7 @@ if (window.CUERPO_METRIKA){
     </span>
   </a>
   <div class="card-s__in">
-    <span class="card-s__price"><small>от</small> 1 200 ₽</span>
+    <span class="card-s__price"><small>от</small> 1 400 ₽</span>
     <a class="card-s__ttl" href="uslugi/avtorskiy-massazh/massazh-spiny/index.html">Классический массаж спины</a>
     <span class="card-s__txt">Спина, ягодичные мышцы и шейно-воротниковая зона.</span>
     <span class="card-s__tags"><span class="card-s__tag">спина и шея</span></span>
@@ -1265,7 +1268,9 @@ if (window.CUERPO_METRIKA){
     <div class="footer__grid">
       <div class="footer__col">
         <a href="#top" class="logo">
-          <span class="logo__text"><span class="logo__name">Cuerpo</span><span class="logo__sub">мастерская по телу</span></span>
+          <img class="logo__mark" src="assets/img/logo-cuerpo-word.webp" width="900" height="111"
+               loading="lazy" alt="Cuerpo">
+          <span class="logo__sub">мастерская по телу</span>
         </a>
         <p class="footer__about">Массажный салон и мастерская по телу в Тольятти. Оздоровительный и классический массаж, коррекция фигуры, работа с лицом и SPA-ритуалы.</p>
       </div>
@@ -1387,7 +1392,7 @@ if (window.CUERPO_METRIKA){
     "itemListElement": [
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Авторский массаж спины или ног"},"price":"5000","priceCurrency":"RUB"},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Авторский комплекс"},"price":"7000","priceCurrency":"RUB"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Классический массаж спины"},"price":"1200","priceCurrency":"RUB"},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Классический массаж спины"},"price":"1400","priceCurrency":"RUB"},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Классический массаж всего тела"},"price":"2900","priceCurrency":"RUB"},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Спортивный массаж"},"price":"4200","priceCurrency":"RUB"},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Испанский массаж всего тела"},"price":"3800","priceCurrency":"RUB"},
